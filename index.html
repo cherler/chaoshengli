@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5efde">
+  <title>潮生里 · 鹭湾街区</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./street-a2d81b38fb7a.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.6 9.6h4.8v4.8H9.6z"/></symbol>
+    <symbol id="i-crate" viewBox="0 0 24 24"><path d="m3 8 9-4 9 4v10l-9 3-9-3zm0 0 9 4 9-4m-9 4v9M8 6l9 4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4h7q2 0 2 2v14q-1-2-3-2H4zm9 2q0-2 3-2h4v14h-4q-3 0-3 2"/></symbol>
+    <symbol id="i-road" viewBox="0 0 24 24"><path d="m2 13 13-8 7 4L9 18zm4-2 7 4m-2-7 7 4M2 16l7 4 13-8"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12q10-13 20 0-10 13-20 0z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-12A7 7 0 0 0 5 9c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3.3"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7z"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-center" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="2.3"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--paper)"/><circle cx="15" cy="17" r="2.5" fill="var(--paper)"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="brand"><img src="./favicon.svg" alt="" width="38" height="38"><h1>潮生里</h1><span class="district">鹭湾街区</span></div>
+    <div class="clock"><svg><use href="#i-sun"/></svg><span id="day">第一天</span><strong id="time">07∶00</strong></div>
+    <div class="time-controls"><button id="pause" class="icon-button" aria-label="暂停时间"></button><button id="speed" aria-label="切换时间速度">1×</button><button id="settings" class="icon-button" aria-label="小镇设置"><svg><use href="#i-gear"/></svg></button></div>
+  </header>
+  <main>
+    <section class="playfield" aria-label="鹭湾街区">
+      <div class="map-wrap">
+        <canvas id="map" tabindex="0" aria-label="鹭湾街区地图，方向键选地块，回车观察或建造"></canvas>
+        <button class="favor" id="favor"><svg><use href="#i-pin"/></svg><span><small>第一章 · 榕下第一锅</small><b id="favor-text">给阿婆早摊接上路</b></span><svg class="arrow"><use href="#i-arrow"/></svg></button>
+        <div class="map-tools"><button id="zoom-out" aria-label="缩小地图">−</button><button id="recenter" aria-label="地图归位"><svg><use href="#i-center"/></svg></button><button id="zoom-in" aria-label="放大地图">＋</button></div>
+        <div id="toast" class="toast" role="status"></div>
+      </div>
+      <nav class="build-bar" aria-label="街区工具">
+        <div class="tool-caption"><div class="rule"></div><b>街区营造</b><small id="tool-hint">点街坊或店铺观察</small></div>
+        <div id="tools" class="tool-set"></div>
+      </nav>
+    </section>
+    <button class="mobile-book" id="mobile-book" aria-label="街坊手记"><svg><use href="#i-book"/></svg>手记 <span id="mobile-funds">36 枚</span></button>
+    <aside class="ledger" id="ledger" aria-label="街坊手记">
+      <div class="ledger-head"><div class="ledger-title"><svg><use href="#i-book"/></svg><h2>街坊手记</h2></div><button id="close-sheet" class="icon-button" aria-label="收起手记"><svg><use href="#i-close"/></svg></button></div>
+      <div class="accounts"><div><span><svg><use href="#i-coin"/></svg>镇金</span><b id="funds">36</b></div><div><span><svg><use href="#i-crate"/></svg>码头存货</span><b id="supplies">12</b></div></div>
+      <div class="tabs" aria-label="手记分类"><button data-tab="chapter" aria-pressed="true">街志</button><button data-tab="people" aria-pressed="false">街坊</button><button data-tab="shops" aria-pressed="false">店铺</button><button data-tab="news" aria-pressed="false">见闻</button></div>
+      <div id="ledger-content" class="ledger-content"></div>
+      <div class="save-line"><i></i><span id="save-status">存于本机</span><span id="income"></span></div>
+    </aside>
+  </main>
+  <dialog id="tea-plan" aria-labelledby="tea-title"><form>
+    <div class="dialog-head"><div><small id="tea-venue"></small><h2 id="tea-title">摆收工茶</h2></div><button id="tea-close" type="button" class="icon-button" aria-label="收起茶帖"><svg><use href="#i-close"/></svg></button></div>
+    <div class="tea-invitation"><div id="tea-invitees" aria-live="polite"></div><button id="tea-change-pair" type="button">换一对</button></div>
+    <fieldset><legend>几点开席</legend><div class="tea-options" id="tea-times"></div></fieldset>
+    <fieldset><legend>给这桌留茶</legend><div class="tea-options" id="tea-cups"></div></fieldset>
+    <div class="tea-submit"><output id="tea-for-sale"></output><button class="tea-action" type="submit">贴出茶帖</button></div>
+    <div id="tea-error" role="status"></div>
+  </form></dialog>
+  <dialog id="options"><form method="dialog"><div class="dialog-head"><h2>小镇设置</h2><button class="icon-button" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div></form>
+    <p>街坊会按作息、钱袋与交情自己出门。进度保存在当前浏览器。</p><p><a href="https://xiamimate.com/">返回虾米伙伴</a></p>
+    <div class="reset-row"><button id="reset-town" class="text-button">重新开镇</button><div id="reset-confirm" hidden><span>清除这座镇的存档？</span><button id="reset-yes">重新开镇</button><button id="reset-no">取消</button></div></div>
+  </dialog>
+  <script defer src="./harbor-d8514d1a3c22.js"></script>
+</body></html>
