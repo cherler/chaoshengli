@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f5efde">
   <title>潮生里 · 鹭湾街区</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./street-05e90f375516.css">
+  <link rel="stylesheet" href="./street-204ac3b67ddb.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,8 +34,12 @@
   <main>
     <section class="playfield" aria-label="鹭湾街区">
       <div class="map-wrap">
-        <canvas id="map" tabindex="0" aria-label="鹭湾街区地图，方向键选地块，回车观察或建造"></canvas>
-        <button class="favor" id="favor"><svg><use href="#i-pin"/></svg><span><small id="favor-chapter">第一章 · 榕下第一锅</small><b id="favor-text">给阿婆早摊接上路</b></span><svg class="arrow"><use href="#i-arrow"/></svg></button>
+        <canvas id="map" tabindex="0" aria-label="鹭湾街区地图，方向键选格，回车观察或选址，再按回车确认营造"></canvas>
+        <div class="errand-note">
+          <button class="favor" id="favor"><svg><use href="#i-pin"/></svg><span><small id="favor-chapter">阿婆的早摊 · 路断了</small><b id="favor-text">补上缺口，让街坊来吃饭</b></span><svg class="arrow"><use href="#i-arrow"/></svg></button>
+          <button id="guide-toggle" class="guide-toggle" type="button">自己逛逛</button>
+        </div>
+        <button id="plot-confirm" class="plot-confirm" type="button" hidden></button>
         <button class="shore-crossing" data-shore="enter">去橹尾巷 <span aria-hidden="true">↗</span></button>
         <div class="map-tools"><button id="zoom-out" aria-label="缩小地图">−</button><button id="recenter" aria-label="地图归位"><svg><use href="#i-center"/></svg></button><button id="zoom-in" aria-label="放大地图">＋</button></div>
         <div id="toast" class="toast" role="status"></div>
@@ -76,5 +80,5 @@
     <div class="model-status"><span id="model-info"></span><button id="model-check" class="text-button">检测模型</button></div></section>
     <p>只发送虚构街坊的近况与候选去处。<a href="https://xiamimate.com/">返回虾米伙伴</a></p><div class="reset-row"><button id="reset-town" class="text-button">重新开镇</button><div id="reset-confirm" hidden><span>清除这座镇的存档？</span><button id="reset-yes">重新开镇</button><button id="reset-no">取消</button></div></div>
   </dialog>
-  <script defer src="./harbor-c7f9add6f19c.js"></script>
+  <script defer src="./harbor-ad94c9cee8a0.js"></script>
 </body></html>
