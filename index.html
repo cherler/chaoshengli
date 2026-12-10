@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f5efde">
   <title>潮生里 · 鹭湾街区</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./street-f5509df55871.css">
+  <link rel="stylesheet" href="./street-435d4ca40fc8.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -41,6 +41,7 @@
         </div>
         <button id="plot-confirm" class="plot-confirm" type="button" hidden></button>
         <button class="shore-crossing" data-shore="enter">去橹尾巷 <span aria-hidden="true">↗</span></button>
+        <button class="ferry-crossing" data-ferry="enter" hidden>潮集渡口 ↗</button>
         <div class="map-tools"><button id="zoom-out" aria-label="缩小地图">−</button><button id="recenter" aria-label="地图归位"><svg><use href="#i-center"/></svg></button><button id="zoom-in" aria-label="放大地图">＋</button></div>
         <div id="toast" class="toast" role="status"></div>
       </div>
@@ -54,6 +55,14 @@
           <nav class="shore-vistas" aria-label="移动橹尾巷视角"><button data-shore="look-breakfast" aria-label="看早摊接货口">‹ 石阶</button><button data-shore="look-site">看灶</button><button data-shore="look-boat" aria-label="看潮船埠">船埠 ›</button></nav>
           <div id="shore-toast" class="toast" role="status"></div></div>
         <div id="shore-orders" class="shore-orders" aria-label="作坊经营"></div>
+      </section>
+      <section id="ferry" class="shore ferry" hidden aria-label="潮集客渡">
+        <div class="shore-header"><button type="button" data-ferry="leave">‹ 回鹭湾</button><h2 id="ferry-place">潮集渡口</h2><span id="ferry-purse"></span></div>
+        <div class="shore-stage"><canvas id="ferry-map" role="img" aria-label="渡口和等船的街坊"></canvas>
+          <button id="ferry-voice" type="button" title="收起这句话" aria-live="polite" hidden></button>
+          <div id="ferry-toast" class="toast" role="status"></div>
+        </div>
+        <div id="ferry-orders" class="shore-orders" aria-label="船班与潮集"></div>
       </section>
     </section>
     <button class="mobile-book" id="mobile-book" aria-label="街坊手记"><svg><use href="#i-book"/></svg>手记 <span id="mobile-funds">36 枚</span></button>
@@ -79,6 +88,9 @@
     <div class="tea-service" id="tea-service" hidden><button id="tea-skip" type="button"></button><button id="tea-next" type="button" class="tea-action"></button></div>
     <div id="tea-error" role="status"></div>
   </dialog>
+  <dialog id="ferry-ticket" aria-label="潮集船帖"><div class="ferry-ticket-head"><h2>这一班渡船</h2><form method="dialog"><button type="submit">收起</button></form></div>
+    <div id="ferry-ticket-body"></div><p id="ferry-ticket-voice" role="status"></p>
+  </dialog>
   <dialog id="options"><form method="dialog"><div class="dialog-head"><h2>小镇设置</h2><button class="icon-button" aria-label="关闭设置"><svg><use href="#i-close"/></svg></button></div></form>
     <section id="local-model-controls"><h3>居民决策</h3>
     <p id="model-route">连接 MiniMax 后，街坊会请它一起选下一站。</p>
@@ -86,5 +98,5 @@
     <div class="model-status"><span id="model-info"></span><button id="model-check" class="text-button">检测模型</button></div></section>
     <p>只发送虚构街坊的近况与候选去处。<a href="https://xiamimate.com/">返回虾米伙伴</a></p><div class="reset-row"><button id="reset-town" class="text-button">重新开镇</button><div id="reset-confirm" hidden><span>清除这座镇的存档？</span><button id="reset-yes">重新开镇</button><button id="reset-no">取消</button></div></div>
   </dialog>
-  <script defer src="./harbor-9b1149099357.js"></script>
+  <script defer src="./harbor-294e04322f29.js"></script>
 </body></html>
