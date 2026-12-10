@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f5efde">
   <title>潮生里 · 鹭湾街区</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./street-435d4ca40fc8.css">
+  <link rel="stylesheet" href="./street-606d4dbef7e0.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -26,13 +26,15 @@
     <symbol id="i-center" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><circle cx="12" cy="12" r="2.3"/></symbol>
     <symbol id="i-gear" viewBox="0 0 24 24"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.5" fill="var(--paper)"/><circle cx="15" cy="17" r="2.5" fill="var(--paper)"/></symbol>
   </svg>
+  <div id="town-screen">
   <header class="masthead">
     <div class="brand"><img src="./favicon.svg" alt="" width="38" height="38"><h1>潮生里</h1><span class="district" id="district-name">鹭湾街区</span></div>
     <div class="clock"><svg><use href="#i-sun"/></svg><span id="day">第一天</span><strong id="time">07∶00</strong></div>
-    <div class="time-controls"><button id="pause" class="icon-button" aria-label="暂停时间"></button><button id="speed" aria-label="切换时间速度">1×</button><button id="settings" class="icon-button" aria-label="小镇设置"><svg><use href="#i-gear"/></svg></button></div>
+    <div class="time-controls"><button id="turn-screen" type="button" aria-pressed="false">横屏</button><button id="pause" class="icon-button" aria-label="暂停时间"></button><button id="speed" aria-label="切换时间速度">1×</button><button id="settings" class="icon-button" aria-label="小镇设置"><svg><use href="#i-gear"/></svg></button></div>
   </header>
   <main>
     <section class="playfield" aria-label="鹭湾街区">
+      <div id="guide-slot"><button class="mobile-book" id="mobile-book" aria-label="街坊手记" aria-controls="ledger" aria-expanded="false"><svg><use href="#i-book"/></svg>手记 <span id="mobile-funds">36 枚</span></button></div>
       <div class="map-wrap">
         <canvas id="map" tabindex="0" aria-label="鹭湾街区地图，方向键选格，回车观察或选址，再按回车确认营造"></canvas>
         <div class="errand-note">
@@ -40,9 +42,9 @@
           <button id="guide-toggle" class="guide-toggle" type="button">自己逛逛</button>
         </div>
         <button id="plot-confirm" class="plot-confirm" type="button" hidden></button>
-        <button class="shore-crossing" data-shore="enter">去橹尾巷 <span aria-hidden="true">↗</span></button>
+        <div class="harbor-nav"><button class="shore-crossing" data-shore="enter">去橹尾巷 <span aria-hidden="true">↗</span></button>
         <button class="ferry-crossing" data-ferry="enter" hidden>潮集渡口 ↗</button>
-        <div class="map-tools"><button id="zoom-out" aria-label="缩小地图">−</button><button id="recenter" aria-label="地图归位"><svg><use href="#i-center"/></svg></button><button id="zoom-in" aria-label="放大地图">＋</button></div>
+        <div class="map-tools"><button id="zoom-out" aria-label="缩小地图">−</button><button id="recenter" aria-label="地图归位"><svg><use href="#i-center"/></svg></button><button id="zoom-in" aria-label="放大地图">＋</button></div></div>
         <div id="toast" class="toast" role="status"></div>
       </div>
       <nav class="build-bar" aria-label="街区工具">
@@ -65,7 +67,6 @@
         <div id="ferry-orders" class="shore-orders" aria-label="船班与潮集"></div>
       </section>
     </section>
-    <button class="mobile-book" id="mobile-book" aria-label="街坊手记"><svg><use href="#i-book"/></svg>手记 <span id="mobile-funds">36 枚</span></button>
     <aside class="ledger" id="ledger" aria-label="街坊手记">
       <div class="ledger-head"><div class="ledger-title"><svg><use href="#i-book"/></svg><h2>街坊手记</h2></div><button id="close-sheet" class="icon-button" aria-label="收起手记"><svg><use href="#i-close"/></svg></button></div>
       <div class="accounts"><div><span><svg><use href="#i-coin"/></svg>镇金</span><b id="funds">36</b></div><div><span><svg><use href="#i-crate"/></svg>码头存货</span><b id="supplies">12</b></div></div>
@@ -98,5 +99,6 @@
     <div class="model-status"><span id="model-info"></span><button id="model-check" class="text-button">检测模型</button></div></section>
     <p>只发送虚构街坊的近况与候选去处。<a href="https://xiamimate.com/">返回虾米伙伴</a></p><div class="reset-row"><button id="reset-town" class="text-button">重新开镇</button><div id="reset-confirm" hidden><span>清除这座镇的存档？</span><button id="reset-yes">重新开镇</button><button id="reset-no">取消</button></div></div>
   </dialog>
-  <script defer src="./harbor-294e04322f29.js"></script>
+  </div>
+  <script defer src="./harbor-e51cb9ddae13.js"></script>
 </body></html>
