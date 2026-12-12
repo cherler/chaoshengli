@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f5efde">
   <title>潮生里 · 鹭湾街区</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./street-e3cdb4d6d353.css">
+  <link rel="stylesheet" href="./street-df403901e065.css">
   
 </head>
 <body>
@@ -39,6 +39,12 @@
       <section class="seat-layout" id="town-visit" hidden aria-label="街坊近景"></section>
       <button id="life-away" hidden></button>
       <div class="map-wrap">
+        <button type="button" id="basket-invite" hidden><canvas width="112" height="100" aria-hidden="true"></canvas><span><small></small><b></b></span></button>
+        <button id="rack-handle" aria-label="挪竹架" type="button" hidden><canvas width="128" height="64" aria-hidden="true"></canvas><span>挪竹架</span></button>
+        <div id="rack-spots" aria-label="摆竹架">
+          <button type="button" id="rack-dock" hidden><b>船边踏步</b><small></small></button>
+          <button type="button" id="rack-tea" hidden><b>茶寮檐下</b><small></small></button>
+        </div>
         <button type="button" id="life-pin" hidden></button>
         <canvas id="map" tabindex="0" aria-label="鹭湾街区地图，方向键选格，回车观察或选址，再按回车确认营造"></canvas>
         <button type="button" id="spring-invite" aria-haspopup="dialog" hidden><i aria-hidden="true"></i><span></span></button>
@@ -85,6 +91,16 @@
         <div id="bay-orders" class="shore-orders">
           <div class="shore-caption"><small id="bay-terms"></small><h3 id="bay-title"></h3><p id="bay-line" aria-live="polite"></p></div>
           <div id="bay-actions" class="shore-choices"></div>
+        </div>
+      </section>
+      <section id="basket-watch" aria-label="青绳篮" hidden>
+        <canvas id="handle-icon" width="112" height="100" aria-hidden="true"></canvas>
+        <div class="spring-caption"><h2 id="basket-title" aria-live="polite"></h2><p id="basket-line"></p></div>
+        <div class="spring-actions">
+          <button type="button" id="lift-rack" hidden>收架</button>
+          <button type="button" id="tie-knot" class="year-primary" hidden>帮绕双耳结</button>
+          <button type="button" id="basket-next" class="year-primary"></button>
+          <button type="button" id="basket-exit">回街上</button>
         </div>
       </section>
       <section id="spring-watch" aria-label="清明的两份春盘" hidden>
@@ -150,5 +166,5 @@
     <p>只发送虚构街坊的近况。<a href="https://xiamimate.com/">返回虾米伙伴</a></p><div class="reset-row"><button id="reset-town" class="text-button">重新开镇</button><div id="reset-confirm" hidden><span>清除这座镇的存档？</span><button id="reset-yes">重新开镇</button><button id="reset-no">取消</button></div></div>
   </dialog>
   </div>
-  <script defer src="./harbor-f61345a02533.js"></script>
+  <script defer src="./harbor-1524ca54f8de.js"></script>
 </body></html>
