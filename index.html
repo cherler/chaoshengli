@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#f5efde">
   <title>潮生里 · 鹭湾街区</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./street-ea6d335aebf9.css">
+  <link rel="stylesheet" href="./street-57e03ad72186.css">
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -72,6 +72,17 @@
         <div class="shore-stage"><canvas id="arcade-map" role="img" aria-label="潮埠骑楼、补篮摊与旧仓"></canvas><div id="arcade-toast" class="toast" role="status"></div></div>
         <div class="shore-orders" id="arcade-orders"><div class="shore-caption"><h3>骑楼人家</h3><p id="arcade-keepsakes"></p></div><div class="shore-choices"><button type="button" data-yearbook>翻岁时街簿</button></div></div>
       </section>
+      <section id="bay" class="shore" aria-labelledby="bay-name" hidden>
+        <div class="shore-header"><button type="button" data-atlas>‹ 全湾地图</button><h2 id="bay-name"></h2><button type="button" data-bay="album" id="bay-count">回信</button><a href="./" id="bay-home" hidden>回原镇</a><button type="button" data-yearbook>街簿</button></div>
+        <div class="shore-stage">
+          <canvas id="bay-art" aria-hidden="true"></canvas><div id="bay-targets"></div><div id="bay-flavor"></div>
+          <div id="bay-toast" class="toast" role="status"></div>
+        </div>
+        <div id="bay-orders" class="shore-orders">
+          <div class="shore-caption"><small id="bay-terms"></small><h3 id="bay-title"></h3><p id="bay-line" aria-live="polite"></p></div>
+          <div id="bay-actions" class="shore-choices"></div>
+        </div>
+      </section>
       <section id="spring-watch" aria-label="清明的两份春盘" hidden>
         <div class="spring-caption"><ol data-part="trail" aria-label="春盘去向"><li></li><li></li><li></li></ol>
           <h2 data-part="title" aria-live="polite"></h2><p data-part="note"></p></div>
@@ -104,10 +115,15 @@
   <dialog id="ferry-ticket" aria-label="潮集船帖"><div class="ferry-ticket-head"><h2>这一班渡船</h2><form method="dialog"><button type="submit">收起</button></form></div>
     <div id="ferry-ticket-body"></div><p id="ferry-ticket-voice" role="status"></p>
   </dialog>
+  <dialog id="bay-album" class="year-dialog" aria-labelledby="bay-album-title">
+    <div class="year-head"><h2 id="bay-album-title">寄给灯屿的四声回信</h2><form method="dialog"><button aria-label="收起信">×</button></form></div>
+    <p id="bay-letter"></p><div id="bay-sounds"></div>
+    <button type="button" data-bay="together" id="bay-song" hidden>合听四声 ♪</button>
+  </dialog>
   <dialog id="town-atlas" class="year-dialog" aria-labelledby="atlas-heading">
     <div class="year-head"><h2 id="atlas-heading">鹭湾全图</h2><form method="dialog"><button aria-label="收起地图与街簿">×</button></form></div>
-    <nav class="atlas-tabs" aria-label="地图与街簿"><button type="button" data-page="map">两岸全图</button><button type="button" data-page="street">鹭湾街巷</button><button type="button" data-page="book">岁时街簿</button></nav>
-    <section id="atlas-map-page"><div class="atlas-field"><canvas id="atlas-paper" aria-hidden="true"></canvas><div id="atlas-pins"></div></div><div id="atlas-today" class="atlas-today"></div></section>
+    <nav class="atlas-tabs" aria-label="地图与街簿"><button type="button" data-page="map">全湾地图</button><button type="button" data-page="street">鹭湾街巷</button><button type="button" data-page="book">岁时街簿</button></nav>
+    <section id="atlas-map-page"><div class="atlas-field"><canvas id="atlas-paper" aria-hidden="true"></canvas><div id="atlas-pins"></div></div><div id="bay-post"></div><div id="atlas-today" class="atlas-today"></div></section>
     <section id="atlas-street-page" hidden><div id="street-grid" class="street-grid" role="group" aria-label="鹭湾已建街道与建筑"></div>
       <div class="street-key"><span><i></i>石板路 <i></i>街坊</span><select id="atlas-find" aria-label="定位街坊或建筑"></select></div></section>
     <section id="atlas-book-page" hidden><div id="atlas-book"></div></section>
@@ -126,5 +142,5 @@
     <p>只发送虚构街坊的近况。<a href="https://xiamimate.com/">返回虾米伙伴</a></p><div class="reset-row"><button id="reset-town" class="text-button">重新开镇</button><div id="reset-confirm" hidden><span>清除这座镇的存档？</span><button id="reset-yes">重新开镇</button><button id="reset-no">取消</button></div></div>
   </dialog>
   </div>
-  <script defer src="./harbor-11b92a63ccec.js"></script>
+  <script defer src="./harbor-53dbcfae32d1.js"></script>
 </body></html>
